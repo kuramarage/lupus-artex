@@ -206,6 +206,9 @@ func severityRankSQL(column string) string {
 // nodeID may be 0 (stored as NULL). name may be "" (frontend falls back to
 // vulnclass). Returns the new finding id.
 func (d *DB) AddFinding(taskID, nodeID int64, vulnclass, name, severity, summary, evidence, worker string, assetIDs []int64) (int64, error) {
+	if err := checkFindingGate(vulnclass, evidence); err != nil {
+		return 0, err
+	}
 	name = ResolveFindingName(name, summary, vulnclass)
 	severity = NormalizeSeverity(severity)
 	aidsJSON, _ := json.Marshal(assetIDs)
