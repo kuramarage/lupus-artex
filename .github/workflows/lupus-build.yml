@@ -1,0 +1,17 @@
+name: lupus-build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Test bounty packages
+        run: go test ./bounty/...
+      - name: Build artex binary
+        run: go build -o /tmp/artex ./cmd/artex
